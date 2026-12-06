@@ -1,0 +1,256 @@
+[
+    {
+        "id": "4a041215abb16b19",
+        "type": "tab",
+        "label": "GrowThink",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "c2794f3a3fb3fadc",
+        "type": "mqtt-broker",
+        "name": "GrowThink Broker",
+        "broker": "10.206.14.128",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "452576da2e2ff7ba",
+        "type": "ui_tab",
+        "name": "GrowThink Monitor",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "1a9676683a9423db",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#78936a",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#78936a",
+                    "edited": true
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#78936a",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#a0b396",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#78936a",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "true",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 100,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "fb2aeed8c7bd59d2",
+        "type": "ui_group",
+        "name": "Plant Monitoring",
+        "tab": "452576da2e2ff7ba",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "6b0e3ffdad8ef22d",
+        "type": "ui_group",
+        "name": "Plant Monitoring",
+        "tab": "452576da2e2ff7ba",
+        "order": 2,
+        "disp": false,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "ba000183d1b2fd11",
+        "type": "mqtt in",
+        "z": "4a041215abb16b19",
+        "name": "GrowThink Data",
+        "topic": "growthink/data",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "c2794f3a3fb3fadc",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 60,
+        "wires": [
+            [
+                "a6df12b698c43097"
+            ]
+        ]
+    },
+    {
+        "id": "ab4374c35935d372",
+        "type": "debug",
+        "z": "4a041215abb16b19",
+        "name": "Debug Output",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 580,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "a6df12b698c43097",
+        "type": "function",
+        "z": "4a041215abb16b19",
+        "name": "Status Evaluation",
+        "func": "\nlet data = msg.payload;\n\nif (typeof data === \"string\") {\n    data = JSON.parse(data);\n}\n\nlet soil = Number(data.soil);\nlet temperature = Number(data.temperature);\nlet light = Number(data.light);\n\n// Status tanah berdasarkan kalibrasi sensor\nif (soil <= 2303) {\n    data.status = \"ALL GOOD\";\n} else if (soil <= 3000) {\n    data.status = \"TAKE CARE\";\n} else {\n    data.status = \"NEED WATER\";\n}\n\n// Status kelembapan tanah\nif (soil <= 2303) {\n    data.soil_status = \"wet\";\n} else if (soil <= 3000) {\n    data.soil_status = \"normal\";\n} else {\n    data.soil_status = \"dry\";\n}\n\n// Pastikan data cahaya tersedia\ndata.light = light;\n\n// Keterangan cahaya\ndata.light_status = light < 2500 ? \"BRIGHT\" : \"DARK\";\n\nmsg.payload = data;\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 60,
+        "wires": [
+            [
+                "ab4374c35935d372",
+                "7d505faef3d9c70a"
+            ]
+        ]
+    },
+    {
+        "id": "7d505faef3d9c70a",
+        "type": "ui_template",
+        "z": "4a041215abb16b19",
+        "group": "6b0e3ffdad8ef22d",
+        "name": "𖧧 ⋆｡˚ GrowThink ˚｡⋆",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "format": "\n<div class=\"gt-dashboard\" ng-if=\"msg.payload\">\n\n<style>\nbody,\n.nr-dashboard-theme,\n.nr-dashboard-theme md-content {\n  background: #F1F3EB !important;\n}\n\n.gt-dashboard {\n  width: 100%;\n  max-width: 100%;\n  margin: 0 auto;\n  padding: 22px;\n  box-sizing: border-box;\n  border-radius: 18px;\n  background: #F1F3EB;\n  color: #49634A;\n  font-family: Arial, sans-serif;\n}\n\n.gt-heading {\n  font-size: 27px;\n  font-weight: 800;\n  color: #49634A;\n  margin-bottom: 7px;\n}\n\n.gt-subtitle {\n  font-size: 11px;\n  letter-spacing: 2px;\n  color: #829078;\n  margin-bottom: 22px;\n}\n\n.gt-status {\n  background: #D5E1CB;\n  border-radius: 18px;\n  padding: 23px;\n  margin-bottom: 16px;\n  box-sizing: border-box;\n}\n\n.gt-status-label {\n  font-size: 13px;\n  font-weight: bold;\n  margin-bottom: 12px;\n}\n\n.gt-status-title {\n  font-size: 28px;\n  font-weight: bold;\n  margin-bottom: 8px;\n}\n\n.gt-status-desc {\n  font-size: 14px;\n  line-height: 1.5;\n}\n\n.gt-cards {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 13px;\n  width: 100%;\n}\n\n.gt-card {\n  padding: 19px;\n  border-radius: 16px;\n  min-width: 0;\n  box-sizing: border-box;\n}\n\n.gt-yellow { background: #F3EBCB; }\n.gt-lightgreen { background: #E8EDC9; }\n.gt-green { background: #B9C9A1; }\n.gt-olive { background: #DCE4B6; }\n\n.gt-icon {\n  font-size: 23px;\n  margin-bottom: 12px;\n}\n\n.gt-card-label {\n  font-size: 11px;\n  font-weight: bold;\n  letter-spacing: 1px;\n  margin-bottom: 10px;\n}\n\n.gt-value {\n  font-size: 26px;\n  font-weight: bold;\n  overflow-wrap: anywhere;\n}\n\n.gt-unit {\n  font-size: 13px;\n}\n\n.gt-footer {\n  text-align: center;\n  color: #71816A;\n  font-size: 12px;\n  margin-top: 22px;\n}\n\n@media (max-width: 600px) {\n  .gt-dashboard { padding: 14px; }\n  .gt-heading { font-size: 23px; }\n  .gt-status { padding: 18px; }\n  .gt-status-title { font-size: 24px; }\n  .gt-card { padding: 14px; }\n  .gt-value { font-size: 21px; }\n}\n\n@media (max-width: 350px) {\n  .gt-cards { grid-template-columns: 1fr; }\n}\n</style>\n\n<div class=\"gt-heading\">\n  𖧧 ⋆｡˚ GrowThink ˚｡⋆\n</div>\n\n<div class=\"gt-subtitle\">\n  PLANT MONITORING SYSTEM\n</div>\n\n<div class=\"gt-status\">\n  <div class=\"gt-status-label\">\n    ✧ Plant condition\n  </div>\n\n  <div ng-switch=\"(msg.payload.status || '').toUpperCase()\">\n\n    <div ng-switch-when=\"ALL GOOD\">\n      <div class=\"gt-status-title\">All good! 🌟</div>\n      <div class=\"gt-status-desc\">\n        Your plant is doing well today &gt;___4\n      </div>\n    </div>\n\n    <div ng-switch-when=\"TAKE CARE\">\n      <div class=\"gt-status-title\">Take care! .___.</div>\n      <div class=\"gt-status-desc\">\n        Your plant needs a little attention :333\n      </div>\n    </div>\n\n    <div ng-switch-when=\"NEED WATER\">\n      <div class=\"gt-status-title\">Need water! /_____\\ </div>\n      <div class=\"gt-status-desc\">\n        Your plant needs some water :&lt;\n      </div>\n    </div>\n\n    <div ng-switch-default>\n      <div class=\"gt-status-title\">Checking plant... 🍀</div>\n      <div class=\"gt-status-desc\">\n        Waiting for plant condition data\n      </div>\n    </div>\n\n  </div>\n</div>\n\n<div class=\"gt-cards\">\n\n  <div class=\"gt-card gt-yellow\">\n    <div class=\"gt-icon\">☀</div>\n    <div class=\"gt-card-label\">TEMPERATURE</div>\n    <div class=\"gt-value\">\n      {{msg.payload.temperature | number:1}}\n      <span class=\"gt-unit\">°C</span>\n    </div>\n  </div>\n\n  <div class=\"gt-card gt-lightgreen\">\n    <div class=\"gt-icon\">☁</div>\n    <div class=\"gt-card-label\">HUMIDITY</div>\n    <div class=\"gt-value\">\n      {{msg.payload.humidity | number:1}}\n      <span class=\"gt-unit\">%</span>\n    </div>\n  </div>\n\n  <div class=\"gt-card gt-green\">\n    <div class=\"gt-icon\">☘</div>\n    <div class=\"gt-card-label\">SOIL MOISTURE</div>\n    <div class=\"gt-value\">\n      {{msg.payload.soil}}\n    </div>\n  </div>\n\n  <div class=\"gt-card gt-olive\">\n    <div class=\"gt-icon\">✦</div>\n    <div class=\"gt-card-label\">LIGHT INTENSITY</div>\n    <div class=\"gt-value\">\n      {{msg.payload.light}}\n    </div>\n  </div>\n\n</div>\n\n<div class=\"gt-footer\">\n  𖧧 ⋆ growing with care ⋆ 𖧧\n</div>\n\n</div>\n",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 400,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "aa3f3c95450f7ed7",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
